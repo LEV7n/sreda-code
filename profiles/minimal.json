@@ -1,0 +1,82 @@
+{
+  "schema": "sreda.profile.draft/0",
+  "id": "minimal",
+  "modules": [
+    {
+      "manifest": {
+        "schema": "sreda.module.draft/0",
+        "protocol": "sreda.rpc.draft/0",
+        "version": "0.0.0-dev",
+        "id": "hello",
+        "requires": [
+          {
+            "name": "sreda.events",
+            "version": "draft/0"
+          },
+          {
+            "name": "sreda.resources",
+            "version": "draft/0"
+          }
+        ],
+        "commands": [
+          {
+            "name": "hello.say",
+            "version": "draft/0"
+          }
+        ]
+      },
+      "executable": "../bin/sreda-module",
+      "args": [
+        "hello"
+      ]
+    },
+    {
+      "manifest": {
+        "schema": "sreda.module.draft/0",
+        "protocol": "sreda.rpc.draft/0",
+        "version": "0.0.0-dev",
+        "id": "resource-monitor",
+        "requires": [
+          {
+            "name": "sreda.diagnostics",
+            "version": "draft/0"
+          }
+        ],
+        "commands": [
+          {
+            "name": "resource-monitor.snapshot",
+            "version": "draft/0"
+          }
+        ]
+      },
+      "executable": "../bin/sreda-module",
+      "args": [
+        "resource-monitor"
+      ]
+    },
+    {
+      "manifest": {
+        "schema": "sreda.module.draft/0",
+        "protocol": "sreda.rpc.draft/0",
+        "version": "0.0.0-dev",
+        "id": "event-monitor",
+        "requires": [
+          {
+            "name": "sreda.events",
+            "version": "draft/0"
+          }
+        ],
+        "commands": [
+          {
+            "name": "event-monitor.poll",
+            "version": "draft/0"
+          }
+        ]
+      },
+      "executable": "../bin/sreda-module",
+      "args": [
+        "event-monitor"
+      ]
+    }
+  ]
+}

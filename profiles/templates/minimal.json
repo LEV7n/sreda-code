@@ -1,0 +1,27 @@
+{
+  "schema": "sreda.environment-profile.draft/0",
+  "id": "minimal",
+  "name": "Minimal",
+  "template": true,
+  "interfaces": [
+    "tui"
+  ],
+  "modules": [
+    {
+      "id": "sreda.documents",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.text-editor",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.tui",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.keybindings",
+      "state": "enabled"
+    }
+  ]
+}

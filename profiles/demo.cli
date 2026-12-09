@@ -1,0 +1,11 @@
+attach event-monitor
+attach resource-monitor
+attach hello
+call hello.say draft/0
+call event-monitor.poll draft/0
+call resource-monitor.snapshot draft/0
+detach hello
+detach event-monitor
+detach resource-monitor
+resources
+quit

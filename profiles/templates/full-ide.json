@@ -1,0 +1,51 @@
+{
+  "schema": "sreda.environment-profile.draft/0",
+  "id": "full-ide",
+  "name": "Full IDE",
+  "template": true,
+  "interfaces": [
+    "tui"
+  ],
+  "modules": [
+    {
+      "id": "sreda.documents",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.text-editor",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.tui",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.keybindings",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.project",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.syntax",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.search",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.language-client",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.debugger",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.terminal",
+      "state": "enabled"
+    }
+  ]
+}

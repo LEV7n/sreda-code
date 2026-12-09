@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sreda-code:schema:module-draft0",
+  "title": "sreda.module.draft/0",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "sreda.module.draft/0"
+    },
+    "protocol": {
+      "const": "sreda.rpc.draft/0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]{1,128}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contract"
+      },
+      "maxItems": 128
+    },
+    "provides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contract"
+      },
+      "maxItems": 128
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contract"
+      },
+      "maxItems": 128
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      },
+      "maxItems": 128
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "neutral",
+          "tui",
+          "gui"
+        ]
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "protocol",
+    "id",
+    "version"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "contract": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9._-]{1,128}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^draft/[0-9]+$"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "dependency": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9._-]{1,128}$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

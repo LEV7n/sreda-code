@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sreda-code:schema:config-draft0",
+  "title": "sreda.config.draft/0",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "sreda.config.draft/0"
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "additionalProperties": true
+}

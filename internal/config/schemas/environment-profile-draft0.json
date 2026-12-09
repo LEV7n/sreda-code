@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sreda-code:schema:environment-profile-draft0",
+  "title": "sreda.environment-profile.draft/0",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "sreda.environment-profile.draft/0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]{1,128}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template": {
+      "type": "boolean"
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "tui",
+          "gui"
+        ]
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9._-]{1,128}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "state"
+        ],
+        "additionalProperties": true
+      },
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "modules"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "sreda.environment-profile.draft/0",
+  "id": "code-editor",
+  "name": "Code Editor",
+  "template": true,
+  "interfaces": [
+    "tui"
+  ],
+  "modules": [
+    {
+      "id": "sreda.documents",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.text-editor",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.tui",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.keybindings",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.project",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.syntax",
+      "state": "enabled"
+    },
+    {
+      "id": "sreda.search",
+      "state": "enabled"
+    }
+  ]
+}

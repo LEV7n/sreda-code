@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sreda-code:schema:repositories-draft0",
+  "title": "sreda.repositories.draft/0",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "sreda.repositories.draft/0"
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9._-]{1,128}$"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "url"
+        ],
+        "additionalProperties": true
+      },
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "schema",
+    "repositories"
+  ],
+  "additionalProperties": true
+}

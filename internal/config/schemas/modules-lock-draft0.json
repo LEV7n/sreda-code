@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sreda-code:schema:modules-lock-draft0",
+  "title": "sreda.modules-lock.draft/0",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "sreda.modules-lock.draft/0"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9._-]{1,128}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9._-]{1,128}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9._-]{1,128}$"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "version"
+              ],
+              "additionalProperties": true
+            },
+            "maxItems": 256
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "source",
+          "sha256",
+          "dependencies"
+        ],
+        "additionalProperties": true
+      },
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "schema",
+    "modules"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sreda-code:schema:module-config-draft0",
+  "title": "sreda.module-config.draft/0",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "sreda.module-config.draft/0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]{1,128}$"
+    },
+    "settings": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "settings"
+  ],
+  "additionalProperties": true
+}
